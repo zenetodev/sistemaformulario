@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.Set;
 
 import exception.DadosInvalidosException;
-import exception.FormularioNaoEncontradoException;
 import model.CampoFormulario;
 import model.FormularioCadastro;
 import model.Usuario;
