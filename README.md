@@ -2,6 +2,16 @@
 
 Projeto final da disciplina de Programação Orientada a Objetos. A aplicação Java de terminal permite que usuários criem contas, façam login, criem vários modelos de formulário com título e campos dinâmicos e registrem respostas. Os dados permanecem salvos em SQLite.
 
+## Grupo
+```text
+José Ferreira Sousa Neto
+Antonio Marcio da Silva Junior
+João Dimas Ferreira Barbosa
+Luiz Felipe Pereira Lopes
+Pedro Lucas dos Santos Martins
+```
+
+
 ## Funcionalidades
 
 - Autenticação por e-mail e senha.
