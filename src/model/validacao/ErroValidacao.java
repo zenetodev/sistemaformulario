@@ -1,17 +1,18 @@
 package model.validacao;
 
+import java.util.Objects;
+
 public class ErroValidacao {
-    private String nomeCampo;
-    private String mensagem;
-    
+    private final String nomeCampo;
+    private final String mensagem;
+
     public ErroValidacao(String nomeCampo, String mensagem) {
-        this.nomeCampo = nomeCampo;
-        this.mensagem = mensagem;
+        this.nomeCampo = Objects.requireNonNull(nomeCampo, "O nome do campo é obrigatório.");
+        this.mensagem = Objects.requireNonNull(mensagem, "A mensagem do erro é obrigatória.");
     }
 
-    public String obterDetalhes(){
-        return "Nome do Campo: " + getNomeCampo() +
-                "\n Mensagem: " + getMensagem(); 
+    public String obterDetalhes() {
+        return nomeCampo + ": " + mensagem;
     }
 
     public String getNomeCampo() {
@@ -21,6 +22,4 @@ public class ErroValidacao {
     public String getMensagem() {
         return mensagem;
     }
-
-    
 }

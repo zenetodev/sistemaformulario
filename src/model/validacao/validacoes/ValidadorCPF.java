@@ -14,7 +14,11 @@ public class ValidadorCPF extends RegraValidacao{
             return false;
         }
 
-        String cpf = valor.trim().replace(".", "").replace("-", "");
+        String cpfOriginal = valor.trim();
+        if (!cpfOriginal.matches("\\d{11}") && !cpfOriginal.matches("\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}")) {
+            return false;
+        }
+        String cpf = cpfOriginal.replace(".", "").replace("-", "");
 
         if (!cpf.matches("\\d{11}") || cpf.matches("(\\d)\\1{10}")) {
             return false;
@@ -24,6 +28,9 @@ public class ValidadorCPF extends RegraValidacao{
     }
 
     public Boolean calcularDigitos(String cpf) {
+        if (cpf == null || !cpf.matches("\\d{11}") || cpf.matches("(\\d)\\1{10}")) {
+            return false;
+        }
         int primeiroDigito = calcularDigito(cpf, 9);
         int segundoDigito = calcularDigito(cpf, 10);
 

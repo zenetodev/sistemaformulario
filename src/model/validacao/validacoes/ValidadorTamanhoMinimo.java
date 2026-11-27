@@ -15,17 +15,7 @@ public class ValidadorTamanhoMinimo extends RegraValidacao{
             return false;
         }
 
-        String campo = valor.trim();
-
-        if(campo.isEmpty()){
-            return false;
-        }
-
-        if(campo.length() < getMinimoCaracteres()) {
-            return false;
-        }
-
-        return true;
+        return valor.length() >= getMinimoCaracteres();
     }
 
     public int getMinimoCaracteres() {
